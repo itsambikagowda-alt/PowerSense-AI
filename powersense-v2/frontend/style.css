@@ -1,0 +1,114 @@
+/* PowerSense AI  — Modern Glassmorphic & 3D Interactive Styles */
+
+:root {
+  --ps-glow: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18), transparent 40%),
+             radial-gradient(circle at 80% 15%, rgba(6, 182, 212, 0.14), transparent 38%),
+             radial-gradient(circle at 60% 90%, rgba(168, 85, 247, 0.16), transparent 42%);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image: var(--ps-glow);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* React Bits-inspired 3D Tilt Card */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  box-shadow: 0 20px 45px -15px rgba(99, 102, 241, 0.35);
+}
+
+/* KokonutUI-style subtle shimmer border */
+.glass-panel {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* Toggle Switch */
+.ps-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.ps-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.ps-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  transition: background 0.22s ease;
+  cursor: pointer;
+}
+.ps-switch-track::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ps-switch input:checked + .ps-switch-track {
+  background: linear-gradient(120deg, #6366f1, #a855f7);
+}
+.ps-switch input:checked + .ps-switch-track::after {
+  transform: translateX(20px);
+}
+.ps-switch input:disabled + .ps-switch-track {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Background Theme Presets */
+body[data-bg="indigo"] {
+  --ps-glow: radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.22), transparent 42%),
+             radial-gradient(circle at 82% 15%, rgba(168, 85, 247, 0.16), transparent 40%);
+}
+body[data-bg="cyan"] {
+  --ps-glow: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.22), transparent 42%),
+             radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.18), transparent 42%);
+}
+body[data-bg="emerald"] {
+  --ps-glow: radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.20), transparent 42%),
+             radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.16), transparent 40%);
+}
+body[data-bg="amber"] {
+  --ps-glow: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.20), transparent 42%),
+             radial-gradient(circle at 82% 80%, rgba(244, 63, 94, 0.15), transparent 42%);
+}

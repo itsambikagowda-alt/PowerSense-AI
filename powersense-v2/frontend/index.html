@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerSense AI  | Smart Energy Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Apache ECharts & Anime.js -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+  <!-- React 18 + Babel Standalone (works directly on VS Code Live Server, no npm install needed) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+    body[data-bg="indigo"] {
+      background-image: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.28), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.22), transparent 45%) !important;
+      background-attachment: fixed !important;
+    }
+    body[data-bg="cyan"] {
+      background-image: radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.30), transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.24), transparent 45%) !important;
+      background-attachment: fixed !important;
+    }
+    body[data-bg="emerald"] {
+      background-image: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.28), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 45%) !important;
+      background-attachment: fixed !important;
+    }
+    body[data-bg="amber"] {
+      background-image: radial-gradient(circle at 18% 15%, rgba(245, 158, 11, 0.28), transparent 45%),
+                        radial-gradient(circle at 82% 80%, rgba(244, 63, 94, 0.22), transparent 45%) !important;
+      background-attachment: fixed !important;
+    }
+    .ps-switch { position: relative; display: inline-flex; align-items: center; width: 46px; height: 26px; flex-shrink: 0; }
+    .ps-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .ps-switch-track { position: absolute; inset: 0; border-radius: 999px; background: rgba(148, 163, 184, 0.45); transition: background 0.22s ease; cursor: pointer; }
+    .ps-switch-track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25); transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .ps-switch input:checked + .ps-switch-track { background: linear-gradient(120deg, #6366f1, #a855f7); }
+    .ps-switch input:checked + .ps-switch-track::after { transform: translateX(20px); }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500/30 transition-colors duration-300">
+  <div id="root"></div>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
